@@ -23,8 +23,7 @@ void R_PushDebugGroup(annotationLayer_t layer, const char* name)
 {
 	static GLuint currentLayer = (GLuint)AL_NONE;
 
-	// GL_KHR_debug is missing on macOS and older drivers
-	if (!qglPushDebugGroupKHR || !qglPopDebugGroupKHR)
+	if (!glRefConfig.annotateResources)
 		return;
 
 	assert(layer <= currentLayer + 1);
